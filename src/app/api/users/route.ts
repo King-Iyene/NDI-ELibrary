@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
     const limit = parseInt(searchParams.get("limit") || "20");
 
     let query = supabaseAdmin
-      .from("users")
+      .from("elibrary_users")
       .select("id, name, email, role, department, matric_no, avatar, created_at", { count: "exact" });
 
     if (session.user.role === "admin") {

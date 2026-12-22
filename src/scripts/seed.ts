@@ -12,7 +12,7 @@ async function seed() {
   const password = await bcrypt.hash("admin123", 12);
 
   const { error: userError } = await supabase
-    .from("users")
+    .from("elibrary_users")
     .upsert(
       { name: "Super Admin", email: "admin@ndi.org", password, role: "super_admin" },
       { onConflict: "email" }

@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { data: existing } = await supabaseAdmin
-      .from("users")
+      .from("elibrary_users")
       .select("id")
       .eq("email", email.toLowerCase())
       .single();
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
 
     const hashed = await bcrypt.hash(password, 12);
     const { data: user, error } = await supabaseAdmin
-      .from("users")
+      .from("elibrary_users")
       .insert({
         name,
         email: email.toLowerCase(),
