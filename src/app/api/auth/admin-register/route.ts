@@ -1,11 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual } from "crypto";
 import bcrypt from "bcryptjs";
 import { supabaseAdmin } from "@/lib/supabase";
 
-const ADMIN_ACCESS_CODE = process.env.ADMIN_ACCESS_CODE || "NDI-ADMIN-2024";
+// Admin sign-up only works when ADMIN_ACCESS_CODE is set in the environment.
+// There is deliberately no built-in default: this repository is public, so any
+// default written here would be known to everyone.
+const MIN_ADMIN_CODE_LENGTH = 12;
+
+function codeMatches(supplied: unknown, expected: string): boolean {
+  if (typeof supplied !== "string") return false;
+  const a = Buffer.from(supplied);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 export async function POST(req: NextRequest) {
   try {
+    const expectedCode = process.env.ADMIN_ACCESS_CODE;
+    if (!expectedCode || expectedCode.length < MIN_ADMIN_CODE_LENGTH) {
+      console.error(
+        `admin-register: disabled because ADMIN_ACCESS_CODE is missing or shorter than ${MIN_ADMIN_CODE_LENGTH} characters`
+      );
+      return NextResponse.json(
+        { error: "Admin registration is currently disabled" },
+        { status: 503 }
+      );
+    }
+
     const { name, email, password, adminCode } = await req.json();
 
     if (!name || !email || !password || !adminCode) {
@@ -15,7 +37,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (adminCode !== ADMIN_ACCESS_CODE) {
+    if (!codeMatches(adminCode, expectedCode)) {
       return NextResponse.json(
         { error: "Invalid admin access code" },
         { status: 403 }
