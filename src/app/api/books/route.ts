@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
 
     let query = supabaseAdmin
       .from("books")
-      .select("*, categories(name), users!books_uploaded_by_fkey(name)", { count: "exact" })
+      .select("*, categories(name), users:elibrary_users!books_uploaded_by_fkey(name)", { count: "exact" })
       .eq("is_active", true);
 
     if (search) {

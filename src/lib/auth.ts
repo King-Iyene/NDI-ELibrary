@@ -15,7 +15,7 @@ export const authOptions: NextAuthOptions = {
         if (!credentials?.email || !credentials?.password) return null;
 
         const { data: user, error } = await supabaseAdmin
-          .from("users")
+          .from("elibrary_users")
           .select("*")
           .eq("email", credentials.email.toLowerCase())
           .single();

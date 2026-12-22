@@ -10,7 +10,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data: user, error } = await supabaseAdmin
-      .from("users")
+      .from("elibrary_users")
       .select("id, name, email, role, department, matric_no, avatar, created_at")
       .eq("id", params.id)
       .single();
@@ -36,7 +36,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     }
 
     const { data: user, error } = await supabaseAdmin
-      .from("users")
+      .from("elibrary_users")
       .update({ ...body, updated_at: new Date().toISOString() })
       .eq("id", params.id)
       .select("id, name, email, role, department, matric_no, avatar, created_at")
@@ -57,7 +57,7 @@ export async function DELETE(req: NextRequest, { params }: { params: { id: strin
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const { error } = await supabaseAdmin.from("users").delete().eq("id", params.id);
+    const { error } = await supabaseAdmin.from("elibrary_users").delete().eq("id", params.id);
     if (error) throw error;
 
     return NextResponse.json({ message: "User deleted" });

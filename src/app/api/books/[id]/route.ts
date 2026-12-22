@@ -10,7 +10,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 
     const { data: book, error } = await supabaseAdmin
       .from("books")
-      .select("*, categories(name), users!books_uploaded_by_fkey(name)")
+      .select("*, categories(name), users:elibrary_users!books_uploaded_by_fkey(name)")
       .eq("id", params.id)
       .single();
 

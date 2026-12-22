@@ -13,10 +13,10 @@ export async function GET() {
     const [booksRes, usersRes, categoriesRes, adminsRes, studentsRes, recentRes, downloadsRes] =
       await Promise.all([
         supabaseAdmin.from("books").select("id", { count: "exact", head: true }).eq("is_active", true),
-        supabaseAdmin.from("users").select("id", { count: "exact", head: true }),
+        supabaseAdmin.from("elibrary_users").select("id", { count: "exact", head: true }),
         supabaseAdmin.from("categories").select("id", { count: "exact", head: true }),
-        supabaseAdmin.from("users").select("id", { count: "exact", head: true }).eq("role", "admin"),
-        supabaseAdmin.from("users").select("id", { count: "exact", head: true }).eq("role", "student"),
+        supabaseAdmin.from("elibrary_users").select("id", { count: "exact", head: true }).eq("role", "admin"),
+        supabaseAdmin.from("elibrary_users").select("id", { count: "exact", head: true }).eq("role", "student"),
         supabaseAdmin
           .from("books")
           .select("*, categories(name)")
